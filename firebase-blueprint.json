@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Marker document granting platform admin privileges to a specific UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "grantedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Admin-controlled global pricing, download fee ($2 default), coach fee ($5.99 default), and announcements.",
+      "type": "object",
+      "properties": {
+        "appTagline": { "type": "string" },
+        "announcement": { "type": "string" },
+        "downloadPriceCents": { "type": "integer" },
+        "coachUpgradePriceCents": { "type": "integer" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["appTagline", "announcement", "downloadPriceCents", "coachUpgradePriceCents", "updatedBy", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account with role (client, coach, admin), coach upgrade status, and coach assignment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "coach", "admin"] },
+        "coachFeePaid": { "type": "boolean" },
+        "assignedCoachId": { "type": "string" },
+        "assignedCoachName": { "type": "string" },
+        "fitnessGoal": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "role", "coachFeePaid", "assignedCoachId", "assignedCoachName", "fitnessGoal", "createdAt", "updatedAt"]
+    },
+    "CoachListing": {
+      "title": "CoachListing",
+      "description": "Public coach directory card without PII so clients can pick a coach.",
+      "type": "object",
+      "properties": {
+        "coachId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "specialty": { "type": "string" },
+        "bio": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["coachId", "displayName", "specialty", "bio", "active", "createdAt", "updatedAt"]
+    },
+    "WorkoutPack": {
+      "title": "WorkoutPack",
+      "description": "In-app purchasable workout program managed by the Admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "category": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "durationWeeks": { "type": "integer" },
+        "priceCents": { "type": "integer" },
+        "exercises": { "type": "array" },
+        "imageKey": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["title", "subtitle", "category", "difficulty", "durationWeeks", "priceCents", "exercises", "imageKey", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PurchaseRecord": {
+      "title": "PurchaseRecord",
+      "description": "Purchase ledger for $5.99 coaching account upgrades and in-app workout pack purchases.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "purchaseType": { "type": "string", "enum": ["coach_upgrade", "workout_pack"] },
+        "itemId": { "type": "string" },
+        "itemTitle": { "type": "string" },
+        "amountCents": { "type": "integer" },
+        "status": { "type": "string", "enum": ["completed", "refunded"] },
+        "paymentProvider": { "type": "string", "enum": ["stripe", "free", "admin_grant", "in_app"] },
+        "paymentIntentId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "userEmail", "userName", "purchaseType", "itemId", "itemTitle", "amountCents", "status", "createdAt"]
+    },
+    "CoachingPlan": {
+      "title": "CoachingPlan",
+      "description": "Custom training plan assigned by a Coach or Admin to a Client.",
+      "type": "object",
+      "properties": {
+        "coachId": { "type": "string" },
+        "coachName": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "title": { "type": "string" },
+        "notes": { "type": "string" },
+        "exercises": { "type": "array" },
+        "scheduleLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["coachId", "coachName", "clientId", "clientName", "title", "notes", "exercises", "scheduleLabel", "status", "createdAt", "updatedAt"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Client's personal workout completion log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "workoutTitle": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "exercisesCompleted": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "workoutTitle", "durationMinutes", "exercisesCompleted", "note", "createdAt"]
+    },
+    "FitnessMilestone": {
+      "title": "FitnessMilestone",
+      "description": "Tracked fitness milestone metric point stored per user for progress charting over time.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "metricKey": { "type": "string", "enum": ["strength_pr", "body_weight", "cardio_time", "weekly_volume"] },
+        "metricLabel": { "type": "string" },
+        "unit": { "type": "string" },
+        "value": { "type": "number" },
+        "targetValue": { "type": "number" },
+        "note": { "type": "string" },
+        "recordedDateMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "metricKey", "metricLabel", "unit", "value", "targetValue", "note", "recordedDateMillis", "createdAt"]
+    },
+    "CoachingMessage": {
+      "title": "CoachingMessage",
+      "description": "Direct chat message between an assigned Coach and Client stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string" },
+        "coachId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["client", "coach", "admin"] },
+        "participantUids": { "type": "array" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["threadId", "coachId", "clientId", "senderId", "senderName", "senderRole", "participantUids", "body", "createdAt"]
+    },
+    "ProgressReport": {
+      "title": "ProgressReport",
+      "description": "Automated client progress summary and PDF-exportable report sent by a Coach to a Client dashboard.",
+      "type": "object",
+      "properties": {
+        "coachId": { "type": "string" },
+        "coachName": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "title": { "type": "string" },
+        "summaryText": { "type": "string" },
+        "coachRecommendation": { "type": "string" },
+        "workoutsLoggedCount": { "type": "integer" },
+        "totalMinutesTrained": { "type": "integer" },
+        "activePlansCount": { "type": "integer" },
+        "completedPlansCount": { "type": "integer" },
+        "milestoneHighlights": { "type": "array" },
+        "acknowledgedByClient": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["coachId", "coachName", "clientId", "clientName", "title", "summaryText", "coachRecommendation", "workoutsLoggedCount", "totalMinutesTrained", "activePlansCount", "completedPlansCount", "milestoneHighlights", "acknowledgedByClient", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role directory"
+    },
+    "/app_config/{docId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Global admin-controlled pricing and banner configuration"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles and roles"
+    },
+    "/coaches/{coachId}": {
+      "schema": { "$ref": "#/entities/CoachListing" },
+      "description": "Public coach directory cards"
+    },
+    "/workout_packs/{packId}": {
+      "schema": { "$ref": "#/entities/WorkoutPack" },
+      "description": "Admin-managed workout packs for in-app purchase"
+    },
+    "/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseRecord" },
+      "description": "Ledger for coach upgrades and workout pack purchases"
+    },
+    "/coaching_plans/{planId}": {
+      "schema": { "$ref": "#/entities/CoachingPlan" },
+      "description": "Coach-assigned client training plans"
+    },
+    "/users/{userId}/workout_logs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "User workout completion logs"
+    },
+    "/users/{userId}/fitness_milestones/{milestoneId}": {
+      "schema": { "$ref": "#/entities/FitnessMilestone" },
+      "description": "User tracked fitness milestones and progress metrics over time"
+    },
+    "/coaching_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CoachingMessage" },
+      "description": "Direct messages between assigned Coaches and Clients"
+    },
+    "/progress_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ProgressReport" },
+      "description": "Coach-generated client progress summary reports"
+    }
+  }
+}

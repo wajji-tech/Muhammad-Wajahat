@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Formevia</string>
+    <string name="brand_wordmark">FORMEVIA</string>
+    <string name="brand_tagline">Train • Coach • Command</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_workouts">Explore</string>
+    <string name="nav_coaching">Coaching</string>
+    <string name="nav_admin">Admin</string>
+    <string name="nav_account">Account</string>
+
+    <string name="auth_headline">Train With Precision.\nCoach Without Limits.</string>
+    <string name="auth_subhead">Sign in with Google to access your Formevia Client, Coach, or Owner Admin workspace.</string>
+    <string name="auth_signin_google">Sign in with Google</string>
+    <string name="auth_store_badge">Play &amp; App Store Edition • $2.00 Download Tier</string>
+
+    <string name="cd_fitness_hero">Formevia athletic studio training banner</string>
+    <string name="cd_workout_image">Workout program preview</string>
+    <string name="cd_sign_out">Sign out</string>
+</resources>

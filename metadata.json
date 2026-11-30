@@ -1,0 +1,6 @@
+{
+  "name": "Formevia",
+  "description": "Paid fitness and personal coaching platform with separate Client, Coach ($15 tier), and Admin controls plus in-app workout packs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

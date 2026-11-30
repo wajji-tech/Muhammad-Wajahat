@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bold athletic Formevia F-crest + barbell silhouette inside 66dp safe zone -->
+    <path
+        android:fillColor="#D4FF33"
+        android:pathData="M34,35 L74,35 L70,44 L44,44 L44,51 L65,51 L62,59 L44,59 L44,74 L34,74 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M62,65 L76,65 L76,71 L62,71 Z M58,62 L62,62 L62,74 L58,74 Z M76,62 L80,62 L80,74 L76,74 Z" />
+</vector>
